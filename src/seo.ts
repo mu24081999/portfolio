@@ -273,7 +273,7 @@ export function getSeo(path: string): Seo | null {
     return page(
       "/projects",
       `Projects & Case Studies | ${BRAND}`,
-      "Case studies from Umar Liaqat: an AI call center, Web3 wallet and KYC suite, AI-powered CRM, marketing automation, real estate marketplace and a home-services booking platform.",
+      "10 case studies: a KYC mobile app with face and document verification, an AI call center, Web3 wallets, AI-powered CRM, enterprise automation, marketplaces and more.",
       {
         crumbs: [HOME, PROJECTS],
         priority: 0.8,
@@ -306,6 +306,7 @@ export function getSeo(path: string): Seo | null {
         crumbs: [HOME, PROJECTS, { name: pr.title, path: p }],
         type: "article",
         priority: 0.6,
+        image: pr.gallery ? `${pr.gallery[0].src}.jpg` : undefined,
         extra: [
           {
             "@type": "CreativeWork",
@@ -316,6 +317,7 @@ export function getSeo(path: string): Seo | null {
             creator: { "@id": PERSON_ID },
             publisher: { "@id": ORG_ID },
             keywords: pr.tags.join(", "),
+            ...(pr.gallery ? { image: pr.gallery.map((g) => abs(`${g.src}.jpg`)) } : {}),
           },
         ],
       },

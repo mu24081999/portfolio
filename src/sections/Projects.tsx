@@ -105,6 +105,14 @@ export function ProjectStack({
                   View case study <ArrowUpRight width={16} height={16} />
                 </Link>
               </div>
+              {p.gallery ? (
+                <div className="pc-visual pc-shot" aria-hidden>
+                  <picture>
+                    <source srcSet={`${p.gallery[0].src}.webp`} type="image/webp" />
+                    <img src={`${p.gallery[0].src}.jpg`} alt="" width={1600} height={962} loading="lazy" />
+                  </picture>
+                </div>
+              ) : (
               <div className="pc-visual" aria-hidden>
                 <div className="pc-orb" />
                 <div className="pc-window glass">
@@ -127,6 +135,7 @@ export function ProjectStack({
                 </div>
                 <span className="pc-big-num">{String(i + 1).padStart(2, '0')}</span>
               </div>
+              )}
               <div className="pc-shade" aria-hidden />
             </article>
           ))}
