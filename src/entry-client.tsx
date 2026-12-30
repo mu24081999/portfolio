@@ -3,7 +3,7 @@ import { createRoot, hydrateRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router';
 import 'lenis/dist/lenis.css';
 import './styles.css';
-import App from './App';
+import App from './App.tsx';
 
 const container = document.getElementById('root')!;
 const app = (
