@@ -13,13 +13,16 @@ NAMING = {
     "fk": "fk_%(table_name)s_%(column_0_name)s_%(referred_table_name)s",
     "pk": "pk_%(table_name)s",
 }
+
+
 class Base(DeclarativeBase):
     metadata = MetaData(naming_convention=NAMING)
-    
+
+
 engine = create_async_engine(get_settings().database_url, echo=True, future=True, pool_pre_ping=True)
 SessionLocal = async_sessionmaker(engine, expire_on_commit=False)
 
+
 async def get_session() -> AsyncIterator[AsyncSession]:
-        async with SessionLocal() as session:
-            yield session # 
-    
+    async with SessionLocal() as session:
+        yield session  #
